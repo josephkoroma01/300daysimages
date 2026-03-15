@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Countdown to Activism End</title>
+<style>
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    background-color: transparent; /* Blends with Grafana's background */
+    color: #E0E0E0; /* Text color for Grafana dark theme */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Make it fill the iframe height */
+    margin: 0;
+    overflow: hidden; /* Prevent scrollbars in the iframe */
+  }
+  #countdown-display {
+    font-size: 2.8em;
+    font-weight: bold;
+    color: #4CAF50; /* Green for active countdown */
+    letter-spacing: 1px;
+    padding: 10px;
+  }
+  #countdown-label {
+    font-size: 1.2em;
+    color: #B0B0B0;
+    margin-top: 5px;
+  }
+  #countdown-display.ended {
+    color: #E57373; /* Red for ended countdown */
+  }
+</style>
+</head>
+<body>
+
+<div id="countdown-container">
+  <div id="countdown-display">Loading countdown...</div>
+  <div id="countdown-label"></div>
+</div>
+
+<script>
+  const countdownDisplay = document.getElementById('countdown-display');
+  const countdownLabel = document.getElementById('countdown-label');
+
+  // Set the end date and time for the countdown
+  // Year, Month (0-11), Day, Hour, Minute, Second
+  // Your end date: 2026-12-26 23:59:00
+  // JavaScript months are 0-indexed, so December is 11.
+  const endDate = new Date(2026, 11, 26, 23, 59, 0).getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = endDate - now;
+
+    if (distance < 0) {
+      clearInterval(x); // Stop the timer
+      countdownDisplay.innerHTML = "ACTIVISM PERIOD HAS ENDED!";
+      countdownDisplay.classList.add('ended'); // Apply 'ended' style
+      countdownLabel.innerHTML = ""; // Clear label
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownDisplay.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    countdownLabel.innerHTML = "until Triple Zero Activism ends";
+  }
+
+  // Run the function once immediately to avoid "Loading..." for 1 second
+  updateCountdown();
+
+  // Update the countdown every 1 second
+  const x = setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
